@@ -123,9 +123,6 @@ jobs:
             **/storage/app.key
             **/tests/**
             **/docs/**
-            **/preview/**
-            index.html
-            .nojekyll
             **/docker/**
             **/Dockerfile
             **/README.md
