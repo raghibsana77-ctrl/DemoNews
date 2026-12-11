@@ -46,6 +46,10 @@ cp .env.example .env
 php -S 127.0.0.1:8080 -t public public/router.php
 ```
 
+### Windows shortcut
+
+Double-click **`start-website.bat`**. It finds PHP, creates a local `.env` on first run, starts the server and opens the browser. Run `start-website.bat --no-browser` if you do not want the browser to open automatically.
+
 Open <http://127.0.0.1:8080/setup> and create the first administrator. The wizard can install demo content (14 stories, sections, legal pages and a sample e-paper) or start with an empty newsroom.
 
 > The first account created by the wizard is always an **Administrator**. Passwords need at least 10 characters with a letter and a number.
