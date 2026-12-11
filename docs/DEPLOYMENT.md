@@ -26,7 +26,7 @@ git init
 git add .
 git commit -m "Initial BharatPulse newsroom"
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/bharatpulse.git
+git remote add origin https://github.com/raghibsana77-ctrl/DemoNews.git
 git push -u origin main
 ```
 

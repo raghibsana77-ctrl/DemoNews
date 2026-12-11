@@ -1,0 +1,14 @@
+.git
+.github
+.env
+.env.local
+storage/*.sqlite
+storage/*.sqlite-*
+storage/app.key
+storage/uploads/
+storage/chunks/
+storage/logs/
+storage/cache/
+tests/
+docs/
+*.log

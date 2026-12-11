@@ -1,0 +1,130 @@
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint PHP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, fileinfo, pdo_sqlite, sqlite3
+          coverage: none
+
+      - name: Syntax check every PHP file
+        run: |
+          set -euo pipefail
+          find . -name '*.php' -not -path './vendor/*' -print0 \
+            | xargs -0 -n1 php -l
+
+      - name: Verify SQLite schema loads
+        run: |
+          set -euo pipefail
+          php -r '
+            putenv("APP_ENV=local");
+            putenv("DB_CONNECTION=sqlite");
+            putenv("DB_DATABASE=storage/ci-test.sqlite");
+            require "app/bootstrap.php";
+            App\Core\Database::install();
+            $tables = App\Core\Database::pdo()
+              ->query("SELECT COUNT(*) FROM sqlite_master WHERE type=\"table\"")
+              ->fetchColumn();
+            echo "schema tables: $tables\n";
+            if ((int) $tables < 12) { exit(1); }
+          '
+          rm -f storage/ci-test.sqlite storage/ci-test.sqlite-shm storage/ci-test.sqlite-wal
+
+  deploy:
+    name: Deploy over FTP
+    needs: lint
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      APP_URL: ${{ secrets.APP_URL }}
+      DB_CONNECTION: ${{ secrets.DB_CONNECTION }}
+      DB_DATABASE: ${{ secrets.DB_DATABASE }}
+      DB_HOST: ${{ secrets.DB_HOST }}
+      DB_PORT: ${{ secrets.DB_PORT }}
+      DB_USERNAME: ${{ secrets.DB_USERNAME }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build production .env
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, sys
+
+          required = ["APP_URL", "DB_CONNECTION", "DB_DATABASE"]
+          missing = [k for k in required if not os.environ.get(k)]
+          if missing:
+              print("Missing repository secrets: " + ", ".join(missing), file=sys.stderr)
+              sys.exit(1)
+
+          values = {
+              "APP_NAME": "BharatPulse",
+              "APP_ENV": "production",
+              "APP_DEBUG": "false",
+              "APP_URL": os.environ["APP_URL"],
+              "APP_TIMEZONE": "Asia/Kolkata",
+              "DB_CONNECTION": os.environ["DB_CONNECTION"],
+              "DB_DATABASE": os.environ["DB_DATABASE"],
+              "DB_HOST": os.environ.get("DB_HOST") or "localhost",
+              "DB_PORT": os.environ.get("DB_PORT") or "3306",
+              "DB_USERNAME": os.environ.get("DB_USERNAME", ""),
+              "DB_PASSWORD": os.environ.get("DB_PASSWORD", ""),
+              "UPLOAD_MAX_MB": "300",
+              "CHUNK_SIZE_MB": "2",
+              "SESSION_SECURE": "true",
+              "SESSION_LIFETIME_MINUTES": "120",
+              "LOGIN_MAX_ATTEMPTS": "5",
+              "LOGIN_WINDOW_MINUTES": "15",
+          }
+
+          with open(".env", "w", encoding="utf-8", newline="\n") as fh:
+              for key, value in values.items():
+                  escaped = value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+                  fh.write(f'{key}="{escaped}"\n')
+          print("Wrote .env for production.")
+          PY
+
+      - name: Deploy to shared hosting
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ secrets.FTP_PROTOCOL || 'ftps' }}
+          port: ${{ secrets.FTP_PORT || 21 }}
+          local-dir: ./
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          exclude: |
+            **/.git*
+            **/.github/**
+            **/storage/uploads/**
+            **/storage/chunks/**
+            **/storage/logs/**
+            **/storage/cache/**
+            **/storage/*.sqlite*
+            **/storage/app.key
+            **/tests/**
+            **/docs/**
+            **/docker/**
+            **/Dockerfile
+            **/README.md
+            **/database/*.sqlite
+            **/*.log

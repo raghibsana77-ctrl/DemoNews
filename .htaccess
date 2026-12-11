@@ -1,0 +1,46 @@
+# BharatPulse — root web server config
+#
+# Most free PHP hosts (InfinityFree, AwardSpace, 000webhost, etc.) point the
+# document root at this folder. We keep the app runtime and storage safely
+# outside public/ and rewrite every request into public/.
+#
+# If your host lets you set the document root to /public, you do not need this
+# file — public/.htaccess handles everything.
+
+Options -Indexes
+DirectoryIndex public/index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Already inside public/ — let Apache serve it normally.
+    RewriteRule ^public/ - [L]
+
+    # Private application folders must never be reachable over HTTP. Even if a
+    # host ignores <FilesMatch>, this blocks source, SQL and uploaded media.
+    RewriteRule ^(?:app|database|docs|tests|docker|vendor|storage)(?:/|$) - [F,L,NC]
+
+    # Everything else goes through the front controller.
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Defence in depth: never serve source, secrets or the database even if the
+# rewrite engine is unavailable.
+<IfModule mod_authz_core.c>
+    <FilesMatch "(^\.|\.env|\.sqlite|\.sql|\.log|\.md|composer\.(json|lock)|php\.ini)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+    <FilesMatch "(^\.|\.env|\.sqlite|\.sql|\.log|\.md|composer\.(json|lock)|php\.ini)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

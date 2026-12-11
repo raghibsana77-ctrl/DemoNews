@@ -1,0 +1,26 @@
+# Secrets and local configuration
+.env
+.env.local
+
+# Runtime data
+/storage/*.sqlite
+/storage/*.sqlite-*
+/storage/app.key
+/storage/uploads/
+/storage/chunks/
+/storage/logs/
+/storage/cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Dependencies (the app intentionally has none)
+/vendor/
+
+# Build / test artifacts
+/tests/tmp/
+/coverage/
