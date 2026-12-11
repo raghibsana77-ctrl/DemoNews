@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /setup
+Disallow: /search
+
+Sitemap: https://raghibsana77-ctrl.github.io/DemoNews/preview/sitemap.xml

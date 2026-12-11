@@ -2,7 +2,7 @@
 
 This guide deploys BharatPulse to **free PHP shared hosting** with **GitHub Actions**. The reference host is [InfinityFree](https://infinityfree.net), but the same steps work for AwardSpace, cPanel hosts, Hostinger and most PHP providers.
 
-> **Why not GitHub Pages?** Pages only serves static files. BharatPulse needs PHP and a database, so use GitHub for source control and CI/CD, and a PHP host for the live site.
+> **Live static preview:** <https://raghibsana77-ctrl.github.io/DemoNews/> — the public front end is exported to GitHub Pages. Pages only serves static files, so the admin panel, comments, search and forms are disabled there. Use this guide to put the **full PHP newsroom** online.
 
 ---
 

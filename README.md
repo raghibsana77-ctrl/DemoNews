@@ -6,6 +6,9 @@ A complete, self-hosted Indian news website with a modern editorial front end an
 
 ![Stack](https://img.shields.io/badge/PHP-8.2%2B-777bb4) ![Database](https://img.shields.io/badge/SQLite%20%7C%20MySQL-supported-9e1b32) ![Dependencies](https://img.shields.io/badge/dependencies-none-2f6f4e)
 
+**Live static preview:** <https://raghibsana77-ctrl.github.io/DemoNews/>  
+GitHub Pages serves the exported public front end. The admin panel, comments, search and forms need PHP; see [the deployment guide](docs/DEPLOYMENT.md) to run the complete newsroom on any PHP 8.2+ host.
+
 ---
 
 ## What you get

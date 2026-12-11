@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BharatPulse — India. In focus.</title>
+  <meta name="description" content="BharatPulse is an independent Indian newsroom. This is the static front-end preview; the full PHP newsroom is in the GitHub repository.">
+  <meta http-equiv="refresh" content="1; url=preview/">
+  <link rel="canonical" href="https://raghibsana77-ctrl.github.io/DemoNews/preview/">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4f0e6; color: #15130f; font-family: Georgia, "Times New Roman", serif; }
+    .splash { width: min(92vw, 760px); text-align: center; padding: 48px 28px; }
+    .rule { height: 4px; background: #b3261e; margin: 0 auto 22px; width: 74px; }
+    .kicker { font: 700 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #b3261e; }
+    h1 { font-size: clamp(2.6rem, 9vw, 5.4rem); line-height: .95; letter-spacing: -.03em; margin: 16px 0 10px; }
+    .tagline { font-size: clamp(1rem, 2.6vw, 1.25rem); font-style: italic; color: #5b554a; margin: 0 0 30px; }
+    .button { display: inline-block; background: #15130f; color: #fff; text-decoration: none; font: 600 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 15px 24px; border-radius: 4px; }
+    .button:hover { background: #b3261e; }
+    .note { margin-top: 28px; font: 13px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #6a6357; }
+    .note a { color: #b3261e; }
+    @media (prefers-reduced-motion: no-preference) { .splash { animation: rise .5s ease both; } @keyframes rise { from { opacity: 0; transform: translateY(8px); } } }
+  </style>
+</head>
+<body>
+  <main class="splash">
+    <div class="rule"></div>
+    <span class="kicker">Independent Indian newsroom</span>
+    <h1>BharatPulse</h1>
+    <p class="tagline">India. In focus.</p>
+    <a class="button" href="preview/">Enter the newsroom preview →</a>
+    <p class="note">
+      This GitHub Pages link is a static front-end preview. The full newsroom — admin dashboard,
+      editor, media library and publishing workflow — runs on PHP.<br>
+      <a href="https://github.com/raghibsana77-ctrl/DemoNews">Source code</a> ·
+      <a href="https://github.com/raghibsana77-ctrl/DemoNews/blob/main/docs/DEPLOYMENT.md">Deployment guide</a>
+    </p>
+  </main>
+</body>
+</html>
